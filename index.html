@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="menu-btn" onclick="toggleMenu()">☰</div>
+                <h2>Чаты</h2>
+            </div>
+            
+            <!-- Профиль пользователя -->
+            <div class="user-profile" onclick="showProfile()">
+                <div class="avatar large" id="currentUserAvatar">👤</div>
+                <div class="user-info">
+                    <span class="user-name" id="currentUserName">Загрузка...</span>
+                    <span class="user-status">online</span>
+                </div>
+            </div>
+            
+            <!-- Поиск -->
+            <div class="search-container">
+                <input type="text" placeholder="Поиск" id="searchInput" oninput="filterChats()">
+            </div>
+            
+            <!-- Список чатов -->
+            <div class="chat-list" id="chatList">
+                <!-- Чаты будут добавлены через JS -->
+            </div>
+            
+            <!-- Кнопка настроек -->
+            <div class="settings-btn" onclick="showSettings()">
+                ⚙️ Настройки
+            </div>
+        </aside>
+        
+        <!-- Основная область чата -->
+        <main class="chat-area">
+            <div class="chat-header" id="chatHeader">
+                <div class="chat-title">Выберите чат</div>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message">
+                    <p>Выберите чат для начала общения</p>
+                </div>
+            </div>
+            
+            <div class="message-input-container" id="messageInputContainer" style="display: none;">
+                <input type="text" id="messageInput" placeholder="Написать сообщение..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+        </main>
+        
+        <!-- Модальное окно профиля -->
+        <div class="modal" id="profileModal">
+            <div class="modal-content profile-modal">
+                <span class="close" onclick="closeModal('profileModal')">&times;</span>
+                <h2>Мой профиль</h2>
+                <div class="profile-avatar-section">
+                    <div class="avatar extra-large" id="profileAvatar">👤</div>
+                    <input type="file" id="avatarUpload" accept="image/*" onchange="uploadAvatar()" style="display: none;">
+                    <button class="change-avatar-btn" onclick="document.getElementById('avatarUpload').click()">Изменить фото</button>
+                </div>
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" id="profileName" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>Статус</label>
+                        <input type="text" id="profileStatus" value="online">
+                    </div>
+                    <div class="form-group">
+                        <label>О себе</label>
+                        <textarea id="profileBio" rows="3"></textarea>
+                    </div>
+                    <button class="save-btn" onclick="saveProfile()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Модальное окно настроек -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content settings-modal">
+                <span class="close" onclick="closeModal('settingsModal')">&times;</span>
+                <h2>Настройки</h2>
+                <div class="settings-section">
+                    <h3>Тема оформления</h3>
+                    <div class="theme-options">
+                        <button class="theme-btn active" data-theme="light" onclick="setTheme('light')">☀️ Светлая</button>
+                        <button class="theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Тёмная</button>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Уведомления</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="notificationsEnabled" checked>
+                        Включить уведомления
+                    </label>
+                </div>
+                <div class="settings-section">
+                    <h3>Язык</h3>
+                    <select id="languageSelect">
+                        <option value="ru">Русский</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <div class="settings-section">
+                    <h3>Создать группу</h3>
+                    <button class="create-group-btn" onclick="showCreateGroupModal()">+ Создать группу</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Модальное окно создания группы -->
+        <div class="modal" id="createGroupModal">
+            <div class="modal-content create-group-modal">
+                <span class="close" onclick="closeModal('createGroupModal')">&times;</span>
+                <h2>Создать группу</h2>
+                <div class="form-group">
+                    <label>Название группы</label>
+                    <input type="text" id="groupName" placeholder="Введите название">
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="groupDescription" rows="2" placeholder="Описание группы"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Участники</label>
+                    <div id="membersList" class="members-list">
+                        <!-- Участники будут добавлены через JS -->
+                    </div>
+                </div>
+                <button class="save-btn" onclick="createGroup()">Создать</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
